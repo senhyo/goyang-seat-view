@@ -552,10 +552,14 @@ Expected: FAIL — `railingOccludes` 없음.
 
 ```js
 // src/sightline.js 끝에 추가
+// 부호 있는 projection 사용: 같은 직선상 전방 점은 horizDist 비율과 동일한 t를 주되,
+// 눈 뒤(behind) 난간은 t<0 이 되어 올바르게 false 처리된다.
 export function railingOccludes(eye, stageBottom, railingPoint, railingTopY) {
-  const hdStage = horizDist(eye, stageBottom)
-  if (hdStage === 0) return false
-  const t = horizDist(eye, railingPoint) / hdStage
+  const stageDiff = { x: stageBottom.x - eye.x, z: stageBottom.z - eye.z }
+  const stageDist2 = stageDiff.x * stageDiff.x + stageDiff.z * stageDiff.z
+  if (stageDist2 === 0) return false
+  const railingDiff = { x: railingPoint.x - eye.x, z: railingPoint.z - eye.z }
+  const t = (railingDiff.x * stageDiff.x + railingDiff.z * stageDiff.z) / stageDist2
   if (t <= 0 || t >= 1) return false
   const lineY = eye.y + t * (stageBottom.y - eye.y)
   return lineY < railingTopY
