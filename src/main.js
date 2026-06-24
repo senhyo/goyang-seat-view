@@ -3,15 +3,12 @@ import { seatToPose, validateSelection } from './seat.js'
 import { distanceToStage, elevationDeg, azimuthDeg, railingOccludes } from './sightline.js'
 import { reviewsFor } from './reviews.js'
 import { mountControls, renderMetrics, renderReviews } from './ui.js'
+import config from '../data/goyang.json'
+import reviews from '../data/reviews.json'
 
 const canvas = document.getElementById('canvas')
 
-async function boot() {
-  const [config, reviews] = await Promise.all([
-    fetch('/data/goyang.json').then((r) => r.json()),
-    fetch('/data/reviews.json').then((r) => r.json()),
-  ])
-
+function boot() {
   const app = createRenderer(canvas, config)
   const stage = config.stages[0]
   app.highlightReviewedSections(reviews)
