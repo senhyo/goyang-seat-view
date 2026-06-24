@@ -1,0 +1,23 @@
+{
+  "_source": "좌석배치도 + 위성사진 치수 + 자리어때 실사진 교차검증 (근사치, 2026-06-24)",
+  "eyeHeightM": 1.2,
+  "field": { "ellipseAX": 84, "ellipseBZ": 52 },
+  "tiers": [
+    { "id": "1F", "label": "1층", "baseHeightM": 1.5, "radialStartM": 8,  "rowDepthM": 0.8, "riseM": 0.42, "rakeDeg": 27, "rows": 26 },
+    { "id": "2F", "label": "2층", "baseHeightM": 14,  "radialStartM": 6,  "rowDepthM": 0.8, "riseM": 0.48, "rakeDeg": 31, "rows": 20 },
+    { "id": "3F", "label": "A3층", "baseHeightM": 26, "radialStartM": 5,  "rowDepthM": 0.8, "riseM": 0.50, "rakeDeg": 32, "rows": 15 }
+  ],
+  "sections": [
+    { "id": "W6", "label": "W6구역", "side": "W", "angleStartDeg": 198, "angleEndDeg": 214,
+      "tiers": ["1F", "2F", "3F"], "seatWidthM": 0.5,
+      "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 },
+      "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } }
+  ],
+  "railings": [
+    { "tier": "3F", "type": "frontEdge", "heightM": 1.1, "offsetFromRow1M": 0.4 },
+    { "tier": "2F", "type": "frontEdge", "heightM": 1.1, "offsetFromRow1M": 0.4 }
+  ],
+  "stages": [
+    { "id": "default", "label": "기본 무대(남측 끝)", "centerXYZ": [0, 8, -60], "bottomY": 0, "widthM": 30, "heightM": 12 }
+  ]
+}
