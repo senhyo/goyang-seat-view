@@ -27,7 +27,6 @@ async function boot() {
     mode = mode === 'fpv' ? 'overview' : 'fpv'
     app.setMode(mode)
   })
-  controlsEl.appendChild(modeBtn)
 
   function railingTopForTier(tierId) {
     const rail = config.railings.find((r) => r.tier === tierId)
@@ -68,6 +67,7 @@ async function boot() {
   }
 
   const controls = mountControls(controlsEl, config, update)
+  controlsEl.appendChild(modeBtn)
 
   app.onSectionClick((sectionId, tierId) => {
     const list = reviewsFor(reviews, sectionId, tierId)
