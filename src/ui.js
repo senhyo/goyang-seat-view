@@ -61,7 +61,7 @@ export function mountControls(rootEl, config, onChange) {
 export function renderMetrics(rootEl, m) {
   rootEl.innerHTML = `
     <div class="metric">무대까지 거리: <b>${m.distanceM.toFixed(1)} m</b></div>
-    <div class="metric">수평 각도: <b>${m.azimuthDeg.toFixed(1)}°</b> (0=정면)</div>
+    <div class="metric">수평 각도: <b>${m.azimuthDeg.toFixed(1)}°</b> (0=필드 중심 정면)</div>
     <div class="metric">고도 각도: <b>${m.elevationDeg.toFixed(1)}°</b> (+위/−아래)</div>
     <div class="metric ${m.occluded ? 'warn' : ''}">난간 가림: <b>${m.occluded ? '무대 하단 일부 가림(근사)' : '없음(근사)'}</b></div>
   `

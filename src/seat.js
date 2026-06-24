@@ -1,4 +1,4 @@
-import { degToRad, normalize, add, scale, sub } from './vec.js'
+import { degToRad, normalize, add, scale } from './vec.js'
 
 export const findSection = (config, sectionId) =>
   config.sections.find((s) => s.id === sectionId)
