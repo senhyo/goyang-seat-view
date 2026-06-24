@@ -18,3 +18,14 @@ export function azimuthDeg(eye, forward, stageCenter) {
   const cross = f.x * t.z - f.z * t.x
   return radToDeg(Math.atan2(cross, dot))
 }
+
+export function railingOccludes(eye, stageBottom, railingPoint, railingTopY) {
+  const stageDiff = { x: stageBottom.x - eye.x, z: stageBottom.z - eye.z }
+  const stageDist2 = stageDiff.x * stageDiff.x + stageDiff.z * stageDiff.z
+  if (stageDist2 === 0) return false
+  const railingDiff = { x: railingPoint.x - eye.x, z: railingPoint.z - eye.z }
+  const t = (railingDiff.x * stageDiff.x + railingDiff.z * stageDiff.z) / stageDist2
+  if (t <= 0 || t >= 1) return false
+  const lineY = eye.y + t * (stageBottom.y - eye.y)
+  return lineY < railingTopY
+}
