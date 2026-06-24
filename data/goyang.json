@@ -8,10 +8,17 @@
     { "id": "3F", "label": "A3층", "baseHeightM": 26, "radialStartM": 5,  "rowDepthM": 0.8, "riseM": 0.50, "rakeDeg": 32, "rows": 15 }
   ],
   "sections": [
-    { "id": "W6", "label": "W6구역", "side": "W", "angleStartDeg": 198, "angleEndDeg": 214,
-      "tiers": ["1F", "2F", "3F"], "seatWidthM": 0.5,
-      "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 },
-      "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } }
+    { "id": "W3", "label": "W3구역", "side": "W", "angleStartDeg": 150, "angleEndDeg": 164, "tiers": ["1F","2F","3F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 }, "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } },
+    { "id": "W4", "label": "W4구역", "side": "W", "angleStartDeg": 166, "angleEndDeg": 180, "tiers": ["1F","2F","3F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 }, "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } },
+    { "id": "W5", "label": "W5구역", "side": "W", "angleStartDeg": 182, "angleEndDeg": 196, "tiers": ["1F","2F","3F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 }, "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } },
+    { "id": "W6", "label": "W6구역", "side": "W", "angleStartDeg": 198, "angleEndDeg": 214, "tiers": ["1F","2F","3F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 }, "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } },
+    { "id": "S1", "label": "S1구역", "side": "S", "angleStartDeg": 250, "angleEndDeg": 264, "tiers": ["1F","2F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 36, "2F": 32 }, "rowsByTier": { "1F": 22, "2F": 16 } },
+    { "id": "S2", "label": "S2구역", "side": "S", "angleStartDeg": 276, "angleEndDeg": 290, "tiers": ["1F","2F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 36, "2F": 32 }, "rowsByTier": { "1F": 22, "2F": 16 } },
+    { "id": "E1", "label": "E1구역", "side": "E", "angleStartDeg": 334, "angleEndDeg": 348, "tiers": ["1F","2F","3F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 }, "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } },
+    { "id": "E2", "label": "E2구역", "side": "E", "angleStartDeg": 350, "angleEndDeg": 364, "tiers": ["1F","2F","3F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 }, "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } },
+    { "id": "E3", "label": "E3구역", "side": "E", "angleStartDeg": 366, "angleEndDeg": 380, "tiers": ["1F","2F","3F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 40, "2F": 40, "3F": 40 }, "rowsByTier": { "1F": 26, "2F": 20, "3F": 15 } },
+    { "id": "N1", "label": "N1구역", "side": "N", "angleStartDeg": 74, "angleEndDeg": 88, "tiers": ["1F","2F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 38, "2F": 34 }, "rowsByTier": { "1F": 24, "2F": 18 } },
+    { "id": "N2", "label": "N2구역", "side": "N", "angleStartDeg": 90, "angleEndDeg": 104, "tiers": ["1F","2F"], "seatWidthM": 0.5, "seatsPerRowByTier": { "1F": 38, "2F": 34 }, "rowsByTier": { "1F": 24, "2F": 18 } }
   ],
   "railings": [
     { "tier": "3F", "type": "frontEdge", "heightM": 1.1, "offsetFromRow1M": 0.4 },

@@ -54,6 +54,36 @@ export function createRenderer(canvas, config) {
     renderer.render(scene, cam)
   }
 
+  // --- review highlight + section click ---
+  const raycaster = new THREE.Raycaster()
+  let sectionClickCb = null
+
+  function highlightReviewedSections(reviewsData) {
+    scene.traverse((obj) => {
+      const ud = obj.userData
+      if (ud && ud.sectionId && ud.tierId && obj.material && ud.kind !== 'railing') {
+        const key = `${ud.sectionId}-${ud.tierId}`
+        if (Array.isArray(reviewsData[key]) && reviewsData[key].length) {
+          obj.material = obj.material.clone()
+          obj.material.color.set(0xffa726)
+        }
+      }
+    })
+  }
+
+  canvas.addEventListener('click', (ev) => {
+    if (!sectionClickCb) return
+    const rect = canvas.getBoundingClientRect()
+    const ndc = new THREE.Vector2(
+      ((ev.clientX - rect.left) / rect.width) * 2 - 1,
+      -((ev.clientY - rect.top) / rect.height) * 2 + 1,
+    )
+    raycaster.setFromCamera(ndc, cam)
+    const hits = raycaster.intersectObjects(scene.children, true)
+    const hit = hits.find((h) => h.object.userData && h.object.userData.sectionId)
+    if (hit) sectionClickCb(hit.object.userData.sectionId, hit.object.userData.tierId)
+  })
+
   return {
     setSeat(p, sc) {
       pose = p
@@ -62,5 +92,7 @@ export function createRenderer(canvas, config) {
     },
     setMode(m) { mode = m; applyCamera() },
     render,
+    highlightReviewedSections,
+    onSectionClick(cb) { sectionClickCb = cb },
   }
 }
